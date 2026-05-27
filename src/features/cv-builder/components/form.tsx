@@ -1,9 +1,7 @@
-import { useFieldArray, useFormContext } from 'react-hook-form';
+import { useFieldArray, useFormContext, type FieldPath } from 'react-hook-form';
 import { Plus, Trash2, Briefcase, Languages, Code, Globe, User } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -14,15 +12,20 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { type CvFormValues } from '@/features/cv-builder/schema';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { useState } from 'react';
+import { useApplyPlaceholderOnTabKey } from '@/features/cv-builder/hooks/tab-listener';
 
 export default function CvBuilderForm() {
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useFormContext<CvFormValues>()
+  const [focusedField, setFocusedField] = useState<FieldPath<CvFormValues> | null>(null);
 
-  // Dynamic field array handle for languages
+  const { control, handleSubmit } = useFormContext<CvFormValues>();
+
+  useApplyPlaceholderOnTabKey({
+    fieldName: focusedField
+  })
+
   const { 
     fields: languageFields, 
     append: appendLanguage, 
@@ -32,7 +35,6 @@ export default function CvBuilderForm() {
     name: 'languages',
   });
 
-  // Dynamic field array handle for unlimited projects
   const { 
     fields: projectFields, 
     append: appendProject, 
@@ -75,7 +77,9 @@ export default function CvBuilderForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Full Name</FormLabel>
-                  <FormControl><Input placeholder="John Doe" {...field} /></FormControl>
+                  <FormControl>
+                    <Input placeholder="John Doe" {...field} onFocusCapture={() => setFocusedField('fullName')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -86,7 +90,9 @@ export default function CvBuilderForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Professional Role</FormLabel>
-                  <FormControl><Input placeholder="Lead Front-End Engineer" {...field} /></FormControl>
+                  <FormControl>
+                    <Input placeholder="Lead Front-End Engineer" {...field} onFocusCapture={() => setFocusedField('role')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -97,7 +103,9 @@ export default function CvBuilderForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Email Address</FormLabel>
-                  <FormControl><Input type="email" placeholder="john.doe@example.com" {...field} /></FormControl>
+                  <FormControl>
+                    <Input type="email" placeholder="john.doe@example.com" {...field} onFocusCapture={() => setFocusedField('email')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -108,7 +116,9 @@ export default function CvBuilderForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Phone Number</FormLabel>
-                  <FormControl><Input placeholder="+380..." {...field} /></FormControl>
+                  <FormControl>
+                    <Input placeholder="+380..." {...field} onFocusCapture={() => setFocusedField('phone')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -119,7 +129,9 @@ export default function CvBuilderForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Location</FormLabel>
-                  <FormControl><Input placeholder="Lviv, Ukraine" {...field} /></FormControl>
+                  <FormControl>
+                    <Input placeholder="Lviv, Ukraine" {...field} onFocusCapture={() => setFocusedField('location')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -130,7 +142,9 @@ export default function CvBuilderForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Professional Links (Optional)</FormLabel>
-                  <FormControl><Input placeholder="GitHub / LinkedIn / Portfolio" {...field} /></FormControl>
+                  <FormControl>
+                    <Input placeholder="GitHub / LinkedIn / Portfolio" {...field} onFocusCapture={() => setFocusedField('links')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -161,6 +175,8 @@ export default function CvBuilderForm() {
                       placeholder="Brief overview of your architectural history, years of experience, and general background..." 
                       className="min-h-[100px]"
                       {...field} 
+                      onFocusCapture={() => setFocusedField('aboutMe')}
+                      onBlur={() => setFocusedField(null)}
                     />
                   </FormControl>
                   <FormMessage />
@@ -177,7 +193,9 @@ export default function CvBuilderForm() {
                     <Textarea 
                       placeholder="e.g., Clean Architecture, Type Safety, Performance-first rendering, Scalable Monorepos..." 
                       className="min-h-[80px]"
-                      {...field} 
+                      onFocusCapture={() => setFocusedField('techPrinciples')}
+                      {...field}
+                      onBlur={() => setFocusedField(null)}
                     />
                   </FormControl>
                   <FormMessage />
@@ -206,7 +224,9 @@ export default function CvBuilderForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Primary Skills</FormLabel>
-                    <FormControl><Input placeholder="React, TypeScript, Next.js, Tailwind CSS (Comma separated)" {...field} /></FormControl>
+                    <FormControl>
+                      <Input placeholder="React, TypeScript, Next.js, Tailwind CSS (Comma separated)" {...field} onFocusCapture={() => setFocusedField('primarySkills')} onBlur={() => setFocusedField(null)} />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -217,7 +237,9 @@ export default function CvBuilderForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Secondary Skills</FormLabel>
-                    <FormControl><Input placeholder="Node.js, Docker, Webpack, AWS basics (Comma separated)" {...field} /></FormControl>
+                    <FormControl>
+                      <Input placeholder="Node.js, Docker, Webpack, AWS basics (Comma separated)" {...field} onFocusCapture={() => setFocusedField('secondarySkills')} onBlur={() => setFocusedField(null)} />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -228,7 +250,9 @@ export default function CvBuilderForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Domains of Experience</FormLabel>
-                    <FormControl><Input placeholder="E-commerce, FinTech, Automotive Simulation, EdTech (Comma separated)" {...field} /></FormControl>
+                    <FormControl>
+                      <Input placeholder="E-commerce, FinTech, Automotive Simulation, EdTech (Comma separated)" {...field} onFocusCapture={() => setFocusedField('domains')} onBlur={() => setFocusedField(null)} />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -263,7 +287,9 @@ export default function CvBuilderForm() {
                         name={`languages.${index}.name`}
                         render={({ field }) => (
                           <FormItem className="space-y-1">
-                            <FormControl><Input placeholder="e.g., English" className="h-9" {...field} /></FormControl>
+                            <FormControl>
+                              <Input placeholder="e.g., English" className="h-9" {...field} onFocusCapture={() => setFocusedField(`languages.${index}.name`)} onBlur={() => setFocusedField(null)} />
+                            </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -273,7 +299,9 @@ export default function CvBuilderForm() {
                         name={`languages.${index}.level`}
                         render={({ field }) => (
                           <FormItem className="space-y-1">
-                            <FormControl><Input placeholder="e.g., C1 / Fluent" className="h-9" {...field} /></FormControl>
+                            <FormControl>
+                              <Input placeholder="e.g., C1 / Fluent" className="h-9" {...field} onFocusCapture={() => setFocusedField(`languages.${index}.level`)} onBlur={() => setFocusedField(null)} />
+                            </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -345,7 +373,9 @@ export default function CvBuilderForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Company Name</FormLabel>
-                          <FormControl><Input placeholder="GlobalLogic, Google, etc." {...field} /></FormControl>
+                          <FormControl>
+                            <Input placeholder="GlobalLogic, Google, etc." {...field} onFocusCapture={() => setFocusedField(`projects.${index}.companyName`)} onBlur={() => setFocusedField(null)} />
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -356,7 +386,9 @@ export default function CvBuilderForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Period of Work</FormLabel>
-                          <FormControl><Input placeholder="Jan 2025 - Present" {...field} /></FormControl>
+                          <FormControl>
+                            <Input placeholder="Jan 2025 - Present" {...field} onFocusCapture={() => setFocusedField(`projects.${index}.period`)} onBlur={() => setFocusedField(null)} />
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -367,7 +399,9 @@ export default function CvBuilderForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Project Domain</FormLabel>
-                          <FormControl><Input placeholder="Rail Transport, FinTech" {...field} /></FormControl>
+                          <FormControl>
+                            <Input placeholder="Rail Transport, FinTech" {...field} onFocusCapture={() => setFocusedField(`projects.${index}.domain`)} onBlur={() => setFocusedField(null)} />
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -386,6 +420,8 @@ export default function CvBuilderForm() {
                               placeholder="Detail what the system does and explicitly what your responsibilities and contributions were..." 
                               className="min-h-[110px] resize-y"
                               {...field} 
+                              onFocusCapture={() => setFocusedField(`projects.${index}.description`)}
+                              onBlur={() => setFocusedField(null)}
                             />
                           </FormControl>
                           <FormMessage />
@@ -398,7 +434,9 @@ export default function CvBuilderForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Key Technologies Used</FormLabel>
-                          <FormControl><Input placeholder="React 19, TypeScript, Nx Monorepo, Tailwind CSS (Comma separated)" {...field} /></FormControl>
+                          <FormControl>
+                            <Input placeholder="React 19, TypeScript, Nx Monorepo, Tailwind CSS (Comma separated)" {...field} onFocusCapture={() => setFocusedField(`projects.${index}.technologies`)} onBlur={() => setFocusedField(null)} />
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
