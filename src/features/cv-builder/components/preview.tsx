@@ -153,10 +153,10 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 mb-1.5">
-                    <strong className="font-semibold text-slate-700">Domain:</strong> {project.domain}
+                    <strong className="font-semibold text-slate-700">Position:</strong> {project.position}
                   </p>
                   <p className="text-sm text-slate-700 leading-normal mb-2">
-                    <strong className="font-semibold text-slate-800">Role & Description:</strong> {project.description}
+                    <strong className="font-semibold text-slate-800">Description & My Role:</strong> {project.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {splitCommaList(project.technologies).map((tech) => (

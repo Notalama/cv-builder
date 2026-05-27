@@ -28,7 +28,7 @@ export default function CvBuilderPage() {
       aboutMe: '',
       techPrinciples: '',
       projects: [
-        { companyName: '', period: '', domain: '', description: '', technologies: '' }
+        { companyName: '', period: '', position: '', description: '', technologies: '' }
       ],
     },
   });

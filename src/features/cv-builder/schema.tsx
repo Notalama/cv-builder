@@ -3,7 +3,7 @@ import z from "zod";
 const projectSchema = z.object({
   companyName: z.string().min(2, 'Company name is required'),
   period: z.string().min(2, 'Period of work is required (e.g., 2024 - Present)'),
-  domain: z.string().min(2, 'Project domain is required'),
+  position: z.string().min(2, 'Position on the project is required'),
   description: z.string().min(10, 'Please provide a more descriptive summary and your role'),
   technologies: z.string().min(2, 'Enter at least one key technology (comma separated)'),
 });

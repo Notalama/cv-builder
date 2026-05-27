@@ -11,7 +11,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { type CvFormValues } from '@/features/cv-builder/schema';
+import { cvFormSchema, type CvFormValues } from '@/features/cv-builder/schema';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
@@ -30,8 +30,10 @@ export default function CvBuilderForm({
   onExportPdf,
 }: CvBuilderFormProps) {
   const [focusedField, setFocusedField] = useState<FieldPath<CvFormValues> | null>(null);
+  const [savedFormPayload, setSavedFormPayload] = useState('');
+  const [importError, setImportError] = useState<string | null>(null);
 
-  const { control, handleSubmit } = useFormContext<CvFormValues>();
+  const { control, handleSubmit, reset } = useFormContext<CvFormValues>();
 
   useApplyPlaceholderOnTabKey({
     fieldName: focusedField
@@ -57,6 +59,24 @@ export default function CvBuilderForm({
 
   const onSubmit = (data: CvFormValues) => {
     console.log('Submitted CV Data:', data);
+  };
+
+  const applySavedResults = () => {
+    setImportError(null);
+
+    try {
+      const parsed = JSON.parse(savedFormPayload);
+      const result = cvFormSchema.safeParse(parsed);
+
+      if (!result.success) {
+        setImportError('Invalid object format. Please paste a valid saved form JSON object.');
+        return;
+      }
+
+      reset(result.data);
+    } catch {
+      setImportError('Invalid JSON. Please paste a valid JSON object.');
+    }
   };
 
   const handlePhotoUpload = (file: File | undefined, onChange: (value: string) => void) => {
@@ -389,7 +409,7 @@ export default function CvBuilderForm({
               type="button"
               variant="secondary"
               size="sm"
-              onClick={() => appendProject({ companyName: '', period: '', domain: '', description: '', technologies: '' })}
+              onClick={() => appendProject({ companyName: '', period: '', position: '', description: '', technologies: '' })}
               className="gap-1 shadow-sm"
             >
               <Plus size={16} /> Add Project Card
@@ -443,12 +463,12 @@ export default function CvBuilderForm({
                     />
                     <FormField
                       control={control}
-                      name={`projects.${index}.domain`}
+                      name={`projects.${index}.position`}
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Project Domain</FormLabel>
+                          <FormLabel>Position on the project</FormLabel>
                           <FormControl>
-                            <Input placeholder="Rail Transport, FinTech" {...field} onFocusCapture={() => setFocusedField(`projects.${index}.domain`)} onBlur={() => setFocusedField(null)} />
+                            <Input placeholder="Front-End Engineer" {...field} onFocusCapture={() => setFocusedField(`projects.${index}.position`)} onBlur={() => setFocusedField(null)} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -495,6 +515,27 @@ export default function CvBuilderForm({
             ))}
           </div>
         </div>
+
+        <Card className="border border-muted bg-card/50 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-base">Import Saved Form Data</CardTitle>
+            <CardDescription>
+              Paste a previously saved CV object (JSON) and apply it to all fields.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Textarea
+              value={savedFormPayload}
+              onChange={(event) => setSavedFormPayload(event.target.value)}
+              className="min-h-[140px] font-mono text-xs"
+              placeholder='{"fullName":"John Doe","position":"Lead Front-End Engineer", "...":"..."}'
+            />
+            {importError ? <p className="text-sm text-destructive">{importError}</p> : null}
+            <Button type="button" variant="outline" onClick={applySavedResults}>
+              Apply Saved Results
+            </Button>
+          </CardContent>
+        </Card>
 
         {/* Action Submission Zone */}
         <div className="pt-4 flex justify-end">
