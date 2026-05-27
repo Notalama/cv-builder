@@ -131,3 +131,16 @@
     @apply font-sans;
     }
 }
+
+@media print {
+  .cv-builder-chrome {
+    display: none !important;
+  }
+
+  .cv-preview-root {
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+}

@@ -2,10 +2,10 @@ import type { CvFormValues } from '../schema';
 import { splitCommaList } from '../template';
 
 export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
-  const [github, linkedIn] = (data.links ?? '').split('/');
+  const [github, linkedIn] = (data.links ?? '').split(',');
 
   return (
-    <div className="w-full max-w-5xl mx-auto my-4 bg-white p-6 md:p-8 shadow-sm print:shadow-none print:my-0 print:p-0 text-slate-800 antialiased font-sans">
+    <div className="cv-preview-root w-full max-w-5xl mx-auto my-4 bg-white p-6 md:p-8 shadow-sm print:shadow-none print:my-0 print:p-0 text-slate-800 antialiased font-sans">
 
       <div className="flex flex-col md:flex-row gap-8 print:flex-row print:gap-8">
 

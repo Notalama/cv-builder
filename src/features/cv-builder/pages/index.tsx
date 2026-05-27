@@ -1,10 +1,16 @@
+import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+import { cvFormSchema, type CvFormValues } from '@/features/cv-builder/schema';
 import CvBuilderForm from '../components/form';
 import CvBuilderPreview from '../components/preview';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { cvFormSchema, type CvFormValues } from '@/features/cv-builder/schema';
+import { CvBuilderToolbar } from '../components/toolbar';
+import { exportCvPreviewPdf } from '../utils/export-pdf';
 
 export default function CvBuilderPage() {
+  const [isPreviewOnly, setIsPreviewOnly] = useState(false);
+
   const form = useForm<CvFormValues>({
     resolver: zodResolver(cvFormSchema),
     defaultValues: {
@@ -26,13 +32,32 @@ export default function CvBuilderPage() {
     },
   });
 
-  const previewData = form.watch()
+  const previewData = form.watch();
 
   return (
-    <div className="flex items-start justify-center gap-4">
+    <div className="flex w-full items-start justify-center gap-4 p-4">
       <FormProvider {...form}>
-        <CvBuilderForm />
-        <CvBuilderPreview data={previewData} />
+        {!isPreviewOnly && (
+          <div className="cv-builder-chrome shrink-0">
+            <CvBuilderForm
+              isPreviewOnly={isPreviewOnly}
+              onTogglePreviewOnly={() => setIsPreviewOnly(true)}
+              onExportPdf={exportCvPreviewPdf}
+            />
+          </div>
+        )}
+        <div className={isPreviewOnly ? 'w-full max-w-5xl' : 'shrink-0'}>
+          {isPreviewOnly && (
+            <div className="cv-builder-chrome mb-4 flex justify-end">
+              <CvBuilderToolbar
+                isPreviewOnly={isPreviewOnly}
+                onTogglePreviewOnly={() => setIsPreviewOnly(false)}
+                onExportPdf={exportCvPreviewPdf}
+              />
+            </div>
+          )}
+          <CvBuilderPreview data={previewData} />
+        </div>
       </FormProvider>
     </div>
   );

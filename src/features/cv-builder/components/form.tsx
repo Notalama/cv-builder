@@ -16,8 +16,19 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
 import { useApplyPlaceholderOnTabKey } from '@/features/cv-builder/hooks/tab-listener';
+import { CvBuilderToolbar } from '@/features/cv-builder/components/toolbar';
 
-export default function CvBuilderForm() {
+type CvBuilderFormProps = {
+  isPreviewOnly: boolean;
+  onTogglePreviewOnly: () => void;
+  onExportPdf: () => void;
+};
+
+export default function CvBuilderForm({
+  isPreviewOnly,
+  onTogglePreviewOnly,
+  onExportPdf,
+}: CvBuilderFormProps) {
   const [focusedField, setFocusedField] = useState<FieldPath<CvFormValues> | null>(null);
 
   const { control, handleSubmit } = useFormContext<CvFormValues>();
@@ -46,16 +57,22 @@ export default function CvBuilderForm() {
 
   const onSubmit = (data: CvFormValues) => {
     console.log('Submitted CV Data:', data);
-    // Integrate with your centralized state management or backend endpoint here
   };
 
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">CV Blueprint Creator</h1>
-        <p className="text-muted-foreground text-sm">
-          Fill out your professional profiles, skills, and project experience below.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight">CV Blueprint Creator</h1>
+          <p className="text-muted-foreground text-sm">
+            Fill out your professional profiles, skills, and project experience below.
+          </p>
+        </div>
+        <CvBuilderToolbar
+          isPreviewOnly={isPreviewOnly}
+          onTogglePreviewOnly={onTogglePreviewOnly}
+          onExportPdf={onExportPdf}
+        />
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         
