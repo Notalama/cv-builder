@@ -16,6 +16,7 @@ export default function CvBuilderPage() {
     defaultValues: {
       fullName: '',
       role: '',
+      photo: '',
       email: '',
       phone: '',
       location: '',

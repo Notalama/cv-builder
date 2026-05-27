@@ -4,6 +4,7 @@ import type { CvFormValues } from '@/features/cv-builder/schema';
 export const cvTemplate: CvFormValues = {
   fullName: 'John Doe',
   role: 'Lead Front-End Engineer',
+  photo: '',
   email: 'john.doe@example.com',
   phone: '+380 97 000 0000',
   location: 'Lviv, Ukraine',

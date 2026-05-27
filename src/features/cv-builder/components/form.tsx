@@ -59,6 +59,17 @@ export default function CvBuilderForm({
     console.log('Submitted CV Data:', data);
   };
 
+  const handlePhotoUpload = (file: File | undefined, onChange: (value: string) => void) => {
+    if (!file) {
+      onChange('');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => onChange(typeof reader.result === 'string' ? reader.result : '');
+    reader.readAsDataURL(file);
+  };
+
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -161,6 +172,26 @@ export default function CvBuilderForm({
                   <FormLabel>Professional Links (Optional)</FormLabel>
                   <FormControl>
                     <Input placeholder="GitHub / LinkedIn / Portfolio" {...field} onFocusCapture={() => setFocusedField('links')} onBlur={() => setFocusedField(null)} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={control}
+              name="photo"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Photo (Optional)</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
+                      onChange={(event) => handlePhotoUpload(event.target.files?.[0], field.onChange)}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

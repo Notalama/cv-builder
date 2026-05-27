@@ -12,6 +12,7 @@ export const cvFormSchema = z.object({
   // Contact details
   fullName: z.string().min(2, 'Full name is required'),
   role: z.string().min(2, 'Professional title/role is required'),
+  photo: z.string().optional(),
   email: z.string().email('Invalid email address'),
   phone: z.string().min(5, 'Phone number is required'),
   location: z.string().min(2, 'Location is required'),

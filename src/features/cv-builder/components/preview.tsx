@@ -12,20 +12,28 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
         <div className="w-full md:w-1/4 print:w-1/4 bg-slate-50 p-4 rounded-xl border border-slate-100 print:bg-slate-50 print:border-slate-200 shrink-0">
 
           <div className="mb-5 flex justify-start">
-            <svg className="w-20 h-20 rounded-full border-2 border-blue-600 bg-slate-100 p-0.5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="50" cy="50" r="50" fill="#e2e8f0"/>
-              <circle cx="50" cy="40" r="18" fill="#475569"/>
-              <path d="M22 80 C22 62, 32 55, 50 55 C68 55, 78 62, 78 80 Z" fill="#475569"/>
-            </svg>
+            {data.photo ? (
+              <img
+                src={data.photo}
+                alt={`${data.fullName} portrait`}
+                className="h-30 w-30 rounded-full border-2 border-slate-500 bg-slate-100 object-cover p-0.5"
+              />
+            ) : (
+              <svg className="w-20 h-20 rounded-full border-2 border-slate-500 bg-slate-100 p-0.5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="50" fill="#e2e8f0"/>
+                <circle cx="50" cy="40" r="18" fill="#475569"/>
+                <path d="M22 80 C22 62, 32 55, 50 55 C68 55, 78 62, 78 80 Z" fill="#475569"/>
+              </svg>
+            )}
           </div>
 
           <div className="mb-6">
             <h1 className="text-xl font-bold tracking-tight text-slate-900 leading-tight">{data.fullName}</h1>
-            <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider mt-1">{data.role}</p>
+            <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider mt-1">{data.role}</p>
           </div>
 
           <div className="mb-6 break-inside-avoid">
-            <div className="border-l-2 border-blue-600 pl-2 mb-2">
+            <div className="border-l-2 border-slate-500 pl-2 mb-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">Contact Info</h2>
             </div>
             <div className="text-xs text-slate-600 space-y-1.5">
@@ -42,7 +50,7 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
           </div>
 
           <div className="mb-6 break-inside-avoid">
-            <div className="border-l-2 border-blue-600 pl-2 mb-2">
+            <div className="border-l-2 border-slate-500 pl-2 mb-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">Languages</h2>
             </div>
             <div className="text-xs text-slate-600 space-y-1.5">
@@ -56,18 +64,18 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
           </div>
 
           <div className="mb-6 break-inside-avoid">
-            <div className="border-l-2 border-blue-600 pl-2 mb-2">
+            <div className="border-l-2 border-slate-500 pl-2 mb-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">Primary Skills</h2>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {splitCommaList(data.primarySkills).map((skill) => (
-                <span className="px-2 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 rounded" key={skill}>{skill}</span>
+                <span className="px-2 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border border-slate-300 rounded" key={skill}>{skill}</span>
               ))}
             </div>
           </div>
 
           <div className="mb-6 break-inside-avoid">
-            <div className="border-l-2 border-blue-600 pl-2 mb-2">
+            <div className="border-l-2 border-slate-500 pl-2 mb-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">Secondary Skills</h2>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -78,7 +86,7 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
           </div>
 
           <div className="mb-4 break-inside-avoid">
-            <div className="border-l-2 border-blue-600 pl-2 mb-2">
+            <div className="border-l-2 border-slate-500 pl-2 mb-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">Domains</h2>
             </div>
             <ul className="text-xs text-slate-600 space-y-1 list-disc list-inside">
@@ -132,7 +140,7 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
               <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">Selected Project Records</h2>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-8">
               {data.projects.map((project, index) => (
                 <div
                   className="border-l-2 border-slate-300 pl-4 break-inside-avoid"
@@ -140,7 +148,7 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
                 >
                   <div className="flex justify-between items-start flex-wrap gap-1 mb-1">
                     <h3 className="text-sm font-bold text-slate-900">{project.companyName}</h3>
-                    <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded print:p-0 print:bg-transparent">
+                    <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded print:p-0 print:bg-transparent">
                       {project.period}
                     </span>
                   </div>
@@ -153,7 +161,7 @@ export default function CvBuilderPreview({ data }: { data: CvFormValues }) {
                   <div className="flex flex-wrap gap-1.5">
                     {splitCommaList(project.technologies).map((tech) => (
                       <span
-                        className="px-2 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 rounded"
+                        className="px-2 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 rounded"
                         key={tech}
                       >
                         {tech}
